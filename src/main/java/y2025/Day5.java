@@ -47,13 +47,25 @@ public class Day5 {
             return fresh.size();
 
         }
+
+        public int howManyFreshIds(){
+            var valid = new HashSet<BigInteger>();
+
+            for (var range : ranges){
+                for (BigInteger i = range.start; i.compareTo(range.finish) <= 0; i = i.add(BigInteger.ONE)){
+                    valid.add(i);
+                }
+            }
+
+            return valid.size();
+        }
     }
 
     public static void main(String[] args) {
-        //var input = Utils.listFromDemoFile();
         var input = Utils.listForDay(2025, 5);
         var database = new FoodDatabase();
 
         System.out.println("database.computeIds(input) = " + database.computeIds(input));
+        System.out.println("database.howManyFreshIds() = " + database.howManyFreshIds());
     }
 }
