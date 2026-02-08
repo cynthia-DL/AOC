@@ -14,7 +14,11 @@ public abstract class AbstractGrid<T> {
         this.internal = new ArrayList<>();
 
         for (int i = 0; i < height; i++) {
-            internal.add(new ArrayList<>(width));
+            List<T> tmp = new ArrayList<>(width);
+            internal.add(tmp);
+            for (int j = 0; j < width; j++){
+                tmp.add(null);
+            }
         }
     }
 
@@ -30,6 +34,10 @@ public abstract class AbstractGrid<T> {
 
         this.internal.get(line).set(column, item);
 
+    }
+
+    public void empty(int line, int column){
+        set(line, column, null);
     }
 
     public T get(int line, int column) {
